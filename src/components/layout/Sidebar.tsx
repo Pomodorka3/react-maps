@@ -1,8 +1,22 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useRoute } from 'wouter';
 import { registry } from '../../registry';
 import type { Package } from '../../registry';
 import styles from './Sidebar.module.css';
+
+function useTheme() {
+  const [isDark, setIsDark] = useState(() => {
+    const stored = localStorage.getItem('theme');
+    return stored === 'dark';
+  });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = isDark ? 'dark' : '';
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  }, [isDark]);
+
+  return { isDark, toggle: () => setIsDark((d) => !d) };
+}
 
 function PackageSection({ pkg }: { pkg: Package }) {
   const [isActive] = useRoute(`/${pkg.id}/:demoId`);
@@ -64,6 +78,8 @@ function DemoLink({
 }
 
 export function Sidebar() {
+  const { isDark, toggle } = useTheme();
+
   return (
     <nav className={styles.sidebar}>
       <div className={styles.logo}>
@@ -77,6 +93,11 @@ export function Sidebar() {
           <PackageSection key={pkg.id} pkg={pkg} />
         ))}
       </div>
+
+      <button className={styles.themeToggle} onClick={toggle} title="Toggle theme">
+        <span className={styles.themeToggleIcon}>{isDark ? '☀️' : '🌙'}</span>
+        {isDark ? 'Light mode' : 'Dark mode'}
+      </button>
 
       <div className={styles.footer}>
         <span>Add a package → edit</span>

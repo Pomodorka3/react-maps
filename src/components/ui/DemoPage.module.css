@@ -9,9 +9,9 @@
 
 .header {
   padding: 24px 28px 20px;
-  border-bottom: 1px solid #1e1e26;
+  border-bottom: 1px solid var(--c-border);
   flex-shrink: 0;
-  background: #0f0f14;
+  background: var(--c-surface-alt);
 }
 
 .meta {
@@ -35,27 +35,27 @@
 
 .docsLink {
   font-size: 11px;
-  color: #444456;
+  color: var(--c-link-muted);
   text-decoration: none;
   transition: color 0.15s;
 }
 
 .docsLink:hover {
-  color: #8888aa;
+  color: var(--c-link-hover);
 }
 
 .title {
   margin: 0 0 6px;
   font-size: 22px;
   font-weight: 700;
-  color: #e8e8f2;
+  color: var(--c-heading);
   letter-spacing: -0.02em;
 }
 
 .description {
   margin: 0 0 12px;
   font-size: 13px;
-  color: #666680;
+  color: var(--c-secondary);
   line-height: 1.5;
 }
 
@@ -64,8 +64,8 @@
   align-items: center;
   gap: 6px;
   font-size: 11px;
-  background: #16161e;
-  border: 1px solid #2a2a36;
+  background: var(--c-hover);
+  border: 1px solid var(--c-border-strong);
   border-radius: 5px;
   padding: 3px 10px 3px 6px;
 }
@@ -73,9 +73,8 @@
 .npmIcon {
   font-size: 9px;
   font-weight: 800;
-  color: #cc3534;
-  background: #cc3534;
   color: white;
+  background: #cc3534;
   padding: 1px 4px;
   border-radius: 3px;
   letter-spacing: 0.05em;
@@ -84,7 +83,7 @@
 .npmBadge code {
   font-family: 'SF Mono', 'Fira Code', monospace;
   font-size: 11px;
-  color: #9090b0;
+  color: var(--c-code-text);
 }
 
 /* ─── Content area ──────────────────────────────────────────────────────────── */
