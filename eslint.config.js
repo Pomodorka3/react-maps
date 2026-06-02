@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist', 'src/components/ui/badge.tsx', 'src/components/ui/button.tsx', 'src/components/ui/card.tsx', 'src/components/ui/separator.tsx', 'src/components/ui/tooltip.tsx']),
+  globalIgnores(['dist', 'src/components/ui/**', 'src/hooks/use-mobile.ts']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [

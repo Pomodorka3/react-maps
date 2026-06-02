@@ -1,70 +1,80 @@
-import { useState, useEffect } from 'react';
+import { ChevronRight, Map } from 'lucide-react';
 import { Link, useRoute } from 'wouter';
-import { Moon, Sun, Map } from 'lucide-react';
 import { registry } from '../../registry';
 import type { Package } from '../../registry';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/ui/collapsible';
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
+  SidebarRail,
+} from '@/components/ui/sidebar';
 
-function useTheme() {
-  const [isDark, setIsDark] = useState(() => localStorage.getItem('theme') === 'dark');
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = isDark ? 'dark' : '';
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
-  }, [isDark]);
-
-  return { isDark, toggle: () => setIsDark((d) => !d) };
-}
-
-function PackageSection({ pkg }: { pkg: Package }) {
-  const [isActive] = useRoute(`/${pkg.id}/:demoId`);
-  const [open, setOpen] = useState(isActive ?? false);
+function PackageGroup({ pkg }: { pkg: Package }) {
+  const [isPackageActive] = useRoute(`/${pkg.id}/:demoId`);
 
   return (
-    <div className="border-b border-[var(--c-border)]">
-      <button
-        onClick={() => setOpen((o) => !o)}
-        aria-expanded={open}
-        className={cn(
-          'flex w-full items-center gap-2.5 px-4 py-2.5 text-xs font-semibold tracking-wide',
-          'text-[var(--c-nav)] transition-colors hover:bg-[var(--c-hover)] hover:text-[var(--c-heading)]',
-          'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
-        )}
-        style={{ '--accent': pkg.accentColor } as React.CSSProperties}
-      >
-        <span
-          className="size-2 rounded-full flex-shrink-0 transition-shadow"
-          style={{ background: 'var(--accent, #555568)' }}
-        />
-        <span className="flex-1 truncate text-left">{pkg.name}</span>
-        {!pkg.installed && (
-          <Badge variant="outline" className="text-[9px] h-4 px-1.5 font-medium">
-            not installed
-          </Badge>
-        )}
-        <span className="text-[var(--c-chevron)] text-[10px]">{open ? '▾' : '▸'}</span>
-      </button>
+    <Collapsible defaultOpen={isPackageActive ?? false} className="group/collapsible">
+      <SidebarGroup className="py-0">
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <CollapsibleTrigger asChild>
+              <SidebarMenuButton
+                className="font-semibold tracking-wide text-xs uppercase"
+                style={{ '--accent': pkg.accentColor } as React.CSSProperties}
+              >
+                <span
+                  className="size-2 rounded-full flex-shrink-0"
+                  style={{ background: 'var(--accent, currentColor)' }}
+                />
+                <span className="flex-1 truncate">{pkg.name}</span>
+                {!pkg.installed && (
+                  <Badge
+                    variant="outline"
+                    className="text-[9px] h-4 px-1.5 font-medium mr-1"
+                  >
+                    not installed
+                  </Badge>
+                )}
+                <ChevronRight className="size-3.5 text-muted-foreground/60 transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+              </SidebarMenuButton>
+            </CollapsibleTrigger>
 
-      {open && (
-        <ul className="pb-1">
-          {pkg.demos.map((demo) => (
-            <DemoLink
-              key={demo.id}
-              packageId={pkg.id}
-              demoId={demo.id}
-              title={demo.title}
-              accentColor={pkg.accentColor}
-            />
-          ))}
-        </ul>
-      )}
-    </div>
+            <CollapsibleContent>
+              <SidebarMenuSub>
+                {pkg.demos.map((demo) => (
+                  <DemoSubItem
+                    key={demo.id}
+                    packageId={pkg.id}
+                    demoId={demo.id}
+                    title={demo.title}
+                    accentColor={pkg.accentColor}
+                  />
+                ))}
+              </SidebarMenuSub>
+            </CollapsibleContent>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarGroup>
+    </Collapsible>
   );
 }
 
-function DemoLink({
+function DemoSubItem({
   packageId,
   demoId,
   title,
@@ -79,68 +89,62 @@ function DemoLink({
   const [isActive] = useRoute(href);
 
   return (
-    <li>
-      <Link
-        href={href}
-        className={cn(
-          'block py-[7px] pl-8 pr-4 text-xs ml-3.5',
-          'border-l-2 transition-colors',
+    <SidebarMenuSubItem>
+      <SidebarMenuSubButton
+        asChild
+        isActive={isActive ?? false}
+        style={
           isActive
-            ? 'text-[var(--c-heading)] bg-[var(--c-active)]'
-            : 'text-[var(--c-secondary)] border-transparent hover:bg-[var(--c-hover)] hover:text-[var(--c-text)]',
-        )}
-        style={isActive ? ({ borderLeftColor: accentColor } as React.CSSProperties) : undefined}
+            ? ({ '--accent': accentColor, borderLeftColor: accentColor } as React.CSSProperties)
+            : undefined
+        }
       >
-        {title}
-      </Link>
-    </li>
+        <Link href={href}>{title}</Link>
+      </SidebarMenuSubButton>
+    </SidebarMenuSubItem>
   );
 }
 
-export function Sidebar() {
-  const { isDark, toggle } = useTheme();
-
+export function AppSidebar() {
   return (
-    <nav className="flex flex-col w-60 min-w-60 h-screen bg-[var(--c-surface)] border-r border-[var(--c-border)] sticky top-0">
-      {/* Logo */}
-      <div className="flex items-center gap-2 px-4 py-5 border-b border-[var(--c-border)] flex-shrink-0">
-        <Map className="size-4 text-[var(--c-muted)]" />
-        <span className="text-sm font-bold text-[var(--c-heading)] tracking-tight">
-          react-maps
-        </span>
-        <Badge variant="secondary" className="ml-auto text-[10px] px-1.5 py-0.5 tracking-wider uppercase">
-          playground
-        </Badge>
-      </div>
+    <Sidebar collapsible="icon">
+      {/* Header */}
+      <SidebarHeader className="border-b border-sidebar-border">
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton size="lg" className="gap-3">
+              <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+                <Map className="size-4" />
+              </div>
+              <div className="flex flex-col gap-0.5 leading-none">
+                <span className="font-semibold text-sm">react-maps</span>
+                <span className="text-[11px] text-muted-foreground">playground</span>
+              </div>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarHeader>
 
       {/* Navigation */}
-      <div className="flex-1 py-2 overflow-y-auto">
-        {registry.map((pkg) => (
-          <PackageSection key={pkg.id} pkg={pkg} />
-        ))}
-      </div>
-
-      {/* Theme toggle */}
-      <div className="border-t border-[var(--c-border)] flex-shrink-0">
-        <Button
-          variant="ghost"
-          onClick={toggle}
-          className="w-full justify-start gap-2 rounded-none h-10 px-4 text-xs text-[var(--c-muted)] font-normal"
-        >
-          {isDark ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}
-          {isDark ? 'Light mode' : 'Dark mode'}
-        </Button>
-      </div>
+      <SidebarContent>
+        <SidebarGroupContent>
+          {registry.map((pkg) => (
+            <PackageGroup key={pkg.id} pkg={pkg} />
+          ))}
+        </SidebarGroupContent>
+      </SidebarContent>
 
       {/* Footer */}
-      <div className="px-4 py-3 border-t border-[var(--c-border)] flex-shrink-0">
-        <p className="text-[10px] text-[var(--c-faint)] leading-relaxed">
-          Add a package → edit
+      <SidebarFooter className="border-t border-sidebar-border">
+        <p className="px-2 text-[10px] text-muted-foreground/60 leading-relaxed">
+          Add a package → edit{' '}
+          <code className="font-mono bg-muted px-1 py-px rounded text-[10px]">
+            registry/index.ts
+          </code>
         </p>
-        <code className="text-[10px] text-[var(--c-muted)] bg-[var(--c-hover)] px-1.5 py-0.5 rounded mt-0.5 block w-fit">
-          registry/index.ts
-        </code>
-      </div>
-    </nav>
+      </SidebarFooter>
+
+      <SidebarRail />
+    </Sidebar>
   );
 }
