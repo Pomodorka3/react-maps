@@ -1,0 +1,97 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 300px;
+  padding: 32px;
+}
+
+.card {
+  max-width: 440px;
+  width: 100%;
+  background: #13131a;
+  border: 1px solid #1e1e2a;
+  border-radius: 12px;
+  padding: 32px;
+  text-align: center;
+}
+
+.icon {
+  font-size: 36px;
+  margin-bottom: 16px;
+  display: block;
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--accent, #5555a8) 40%, transparent));
+}
+
+.heading {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #c8c8e0;
+}
+
+.body {
+  margin: 0 0 20px;
+  font-size: 13px;
+  color: #555568;
+  line-height: 1.5;
+}
+
+.codeBlock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #0a0a0e;
+  border: 1px solid #2a2a36;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.prompt {
+  color: #444456;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.codeBlock code {
+  flex: 1;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 12px;
+  color: #c0c0d8;
+}
+
+.copy {
+  all: unset;
+  cursor: pointer;
+  color: #444456;
+  font-size: 14px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: background 0.1s, color 0.1s;
+  flex-shrink: 0;
+}
+
+.copy:hover {
+  background: #1e1e2a;
+  color: #9090b0;
+}
+
+.hint {
+  margin: 0;
+  font-size: 11px;
+  color: #3a3a48;
+  line-height: 1.6;
+}
+
+.inlineCode {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 11px;
+  color: #666680;
+  background: #1a1a24;
+  padding: 1px 5px;
+  border-radius: 3px;
+}

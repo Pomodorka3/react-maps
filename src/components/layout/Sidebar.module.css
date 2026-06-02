@@ -1,0 +1,176 @@
+/* ─── Sidebar shell ─────────────────────────────────────────────────────────── */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 240px;
+  min-width: 240px;
+  height: 100vh;
+  background: #0f0f12;
+  border-right: 1px solid #1e1e26;
+  overflow-y: auto;
+  position: sticky;
+  top: 0;
+}
+
+/* ─── Logo ──────────────────────────────────────────────────────────────────── */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 16px 16px;
+  border-bottom: 1px solid #1e1e26;
+  flex-shrink: 0;
+}
+
+.logoIcon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.logoText {
+  font-size: 14px;
+  font-weight: 700;
+  color: #e8e8f0;
+  letter-spacing: 0.01em;
+}
+
+.logoSub {
+  font-size: 10px;
+  font-weight: 500;
+  color: #555568;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-left: auto;
+  background: #1a1a22;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* ─── Nav ───────────────────────────────────────────────────────────────────── */
+
+.nav {
+  flex: 1;
+  padding: 8px 0;
+  overflow-y: auto;
+}
+
+/* ─── Package section ───────────────────────────────────────────────────────── */
+
+.section {
+  border-bottom: 1px solid #1a1a22;
+}
+
+.packageHeader {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #a0a0b8;
+  letter-spacing: 0.02em;
+  transition: background 0.12s, color 0.12s;
+  box-sizing: border-box;
+}
+
+.packageHeader:hover {
+  background: #16161e;
+  color: #d4d4e8;
+}
+
+.packageDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent, #555568);
+  flex-shrink: 0;
+  transition: box-shadow 0.15s;
+}
+
+.packageHeader:hover .packageDot {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent, #555568) 30%, transparent);
+}
+
+.packageName {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.badge {
+  font-size: 9px;
+  font-weight: 500;
+  color: #555568;
+  background: #1a1a22;
+  border: 1px solid #2a2a36;
+  border-radius: 3px;
+  padding: 1px 5px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.chevron {
+  font-size: 10px;
+  color: #3a3a52;
+  flex-shrink: 0;
+}
+
+/* ─── Demo list ─────────────────────────────────────────────────────────────── */
+
+.demoList {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 4px 0;
+}
+
+.demoLink {
+  display: block;
+  padding: 7px 16px 7px 32px;
+  font-size: 12px;
+  color: #666680;
+  text-decoration: none;
+  transition: background 0.1s, color 0.1s;
+  border-left: 2px solid transparent;
+  margin-left: 14px;
+}
+
+.demoLink:hover {
+  background: #16161e;
+  color: #c0c0d8;
+}
+
+.demoLink.active {
+  color: #e8e8f8;
+  background: #1a1a28;
+  border-left-color: var(--accent, #5555a8);
+}
+
+/* ─── Footer ────────────────────────────────────────────────────────────────── */
+
+.footer {
+  padding: 12px 16px;
+  border-top: 1px solid #1a1a22;
+  font-size: 10px;
+  color: #38383e;
+  line-height: 1.6;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.footer code {
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 10px;
+  color: #555568;
+  background: #16161e;
+  padding: 1px 5px;
+  border-radius: 3px;
+  width: fit-content;
+}
