@@ -1,5 +1,4 @@
 import { findDemo, findPackage } from './registry';
-import styles from './DemoRoute.module.css';
 
 interface DemoRouteProps {
   packageId: string;
@@ -16,18 +15,44 @@ export function DemoRoute({ packageId, demoId }: DemoRouteProps) {
 
   if (!pkg) {
     return (
-      <div className={styles.notFound}>
-        <h2>Unknown package: <code>{packageId}</code></h2>
-        <p>Add it to <code>src/registry/index.ts</code>.</p>
+      <div className="flex flex-col items-center justify-center h-full min-h-[300px] gap-3 text-center px-8">
+        <h2 className="text-lg font-semibold text-muted-foreground">
+          Unknown package:{' '}
+          <code className="font-mono text-sm bg-muted px-1.5 py-0.5 rounded text-orange-500">
+            {packageId}
+          </code>
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          Add it to{' '}
+          <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">
+            src/registry/index.ts
+          </code>
+          .
+        </p>
       </div>
     );
   }
 
   if (!demo) {
     return (
-      <div className={styles.notFound}>
-        <h2>Unknown demo: <code>{demoId}</code></h2>
-        <p>Add it to the <code>{pkg.name}</code> entry in <code>src/registry/index.ts</code>.</p>
+      <div className="flex flex-col items-center justify-center h-full min-h-[300px] gap-3 text-center px-8">
+        <h2 className="text-lg font-semibold text-muted-foreground">
+          Unknown demo:{' '}
+          <code className="font-mono text-sm bg-muted px-1.5 py-0.5 rounded text-orange-500">
+            {demoId}
+          </code>
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          Add it to the{' '}
+          <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">
+            {pkg.name}
+          </code>{' '}
+          entry in{' '}
+          <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">
+            src/registry/index.ts
+          </code>
+          .
+        </p>
       </div>
     );
   }

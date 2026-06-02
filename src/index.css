@@ -1,105 +1,166 @@
-/* ─── Design tokens ────────────────────────────────────────────────────────────
-   Light theme is the default. Dark overrides live under [data-theme="dark"]. */
+@import "tailwindcss";
+
+/* ─── Dark mode variant ────────────────────────────────────────────────────────
+   Respond to [data-theme="dark"] on <html> instead of the .dark class. */
+@custom-variant dark (&:is([data-theme="dark"] *));
+
+/* ─── shadcn CSS variables ─────────────────────────────────────────────────────
+   Defined in :root (light) and [data-theme="dark"] (dark).
+   Both sets are mapped to Tailwind theme colors via @theme inline below. */
 
 :root {
-  /* Backgrounds */
-  --c-bg:          #f7f7fc;
-  --c-surface:     #ffffff;
-  --c-surface-alt: #fafafa;
-  --c-elevated:    #f4f4fa;
-  --c-canvas:      #eeeef6;
-  --c-hover:       #eeeef6;
-  --c-active:      #e6e6f2;
-  --c-badge:       #ececf4;
-  --c-code:        #f0f0f8;
-  --c-overlay:     rgba(247, 247, 252, 0.88);
+  --background:           oklch(0.982 0.003 247);
+  --foreground:           oklch(0.205 0.034 264);
+  --card:                 oklch(1 0 0);
+  --card-foreground:      oklch(0.205 0.034 264);
+  --popover:              oklch(1 0 0);
+  --popover-foreground:   oklch(0.205 0.034 264);
+  --primary:              oklch(0.539 0.213 264);
+  --primary-foreground:   oklch(0.988 0.003 247);
+  --secondary:            oklch(0.94 0.006 247);
+  --secondary-foreground: oklch(0.285 0.034 264);
+  --muted:                oklch(0.94 0.006 247);
+  --muted-foreground:     oklch(0.51 0.027 264);
+  --accent:               oklch(0.94 0.006 247);
+  --accent-foreground:    oklch(0.285 0.034 264);
+  --destructive:          oklch(0.577 0.245 27.3);
+  --border:               oklch(0.898 0.009 247);
+  --input:                oklch(0.898 0.009 247);
+  --ring:                 oklch(0.539 0.213 264);
+  --radius:               0.5rem;
 
-  /* Borders */
-  --c-border:        #e2e2ee;
-  --c-border-alt:    #d8d8e8;
-  --c-border-strong: #c4c4d4;
+  /* ─── Layout tokens ─────────────────────────────────────────────────────────
+     Custom properties used by layout/structural CSS (sidebar, demo page, etc.) */
+  --c-bg:          oklch(0.982 0.003 247);
+  --c-surface:     oklch(1 0 0);
+  --c-surface-alt: oklch(0.97 0.003 247);
+  --c-elevated:    oklch(0.96 0.005 247);
+  --c-canvas:      oklch(0.94 0.006 247);
+  --c-hover:       oklch(0.94 0.006 247);
+  --c-active:      oklch(0.91 0.009 264);
+  --c-badge:       oklch(0.94 0.006 247);
+  --c-code:        oklch(0.94 0.006 247);
+  --c-overlay:     oklch(0.982 0.003 247 / 88%);
 
-  /* Text */
-  --c-text:        #2a2a3e;
-  --c-heading:     #141422;
-  --c-secondary:   #56566e;
-  --c-muted:       #8888a0;
-  --c-nav:         #54546c;
-  --c-faint:       #aaaab8;
-  --c-code-text:   #505068;
-  --c-chevron:     #b0b0c8;
-  --c-link-muted:  #8888a8;
-  --c-link-hover:  #5555a8;
+  --c-border:        oklch(0.898 0.009 247);
+  --c-border-alt:    oklch(0.878 0.011 247);
+  --c-border-strong: oklch(0.845 0.015 247);
 
-  /* Scrollbar */
-  --c-scrollbar:       #c8c8d8;
-  --c-scrollbar-hover: #aaaabc;
+  --c-text:        oklch(0.285 0.034 264);
+  --c-heading:     oklch(0.205 0.034 264);
+  --c-secondary:   oklch(0.48 0.027 264);
+  --c-muted:       oklch(0.58 0.020 264);
+  --c-nav:         oklch(0.45 0.025 264);
+  --c-faint:       oklch(0.72 0.012 264);
+  --c-code-text:   oklch(0.42 0.028 264);
+  --c-chevron:     oklch(0.76 0.010 264);
+  --c-link-muted:  oklch(0.65 0.020 264);
+  --c-link-hover:  oklch(0.42 0.095 264);
 
-  /* Spinner */
-  --c-spinner-track: #dcdcec;
+  --c-scrollbar:       oklch(0.845 0.015 247);
+  --c-scrollbar-hover: oklch(0.77 0.020 264);
+  --c-spinner-track:   oklch(0.898 0.009 247);
 }
 
 [data-theme="dark"] {
-  /* Backgrounds */
-  --c-bg:          #0a0a0e;
-  --c-surface:     #0f0f12;
-  --c-surface-alt: #0f0f14;
-  --c-elevated:    #13131a;
-  --c-canvas:      #10101a;
-  --c-hover:       #16161e;
-  --c-active:      #1a1a28;
-  --c-badge:       #1a1a22;
-  --c-code:        #0a0a0e;
-  --c-overlay:     rgba(10, 10, 16, 0.82);
+  --background:           oklch(0.115 0.010 264);
+  --foreground:           oklch(0.82 0.020 264);
+  --card:                 oklch(0.13 0.010 264);
+  --card-foreground:      oklch(0.82 0.020 264);
+  --popover:              oklch(0.13 0.010 264);
+  --popover-foreground:   oklch(0.82 0.020 264);
+  --primary:              oklch(0.539 0.213 264);
+  --primary-foreground:   oklch(0.988 0.003 247);
+  --secondary:            oklch(0.175 0.015 264);
+  --secondary-foreground: oklch(0.82 0.020 264);
+  --muted:                oklch(0.155 0.012 264);
+  --muted-foreground:     oklch(0.52 0.025 264);
+  --accent:               oklch(0.155 0.012 264);
+  --accent-foreground:    oklch(0.82 0.020 264);
+  --destructive:          oklch(0.396 0.141 25.7);
+  --border:               oklch(0.21 0.015 264);
+  --input:                oklch(0.21 0.015 264);
+  --ring:                 oklch(0.539 0.213 264);
 
-  /* Borders */
-  --c-border:        #1e1e26;
-  --c-border-alt:    #1e1e2a;
-  --c-border-strong: #2a2a36;
+  --c-bg:          oklch(0.115 0.010 264);
+  --c-surface:     oklch(0.135 0.010 264);
+  --c-surface-alt: oklch(0.14 0.010 264);
+  --c-elevated:    oklch(0.155 0.012 264);
+  --c-canvas:      oklch(0.145 0.011 264);
+  --c-hover:       oklch(0.175 0.015 264);
+  --c-active:      oklch(0.185 0.016 264);
+  --c-badge:       oklch(0.175 0.015 264);
+  --c-code:        oklch(0.115 0.010 264);
+  --c-overlay:     oklch(0.115 0.010 264 / 82%);
 
-  /* Text */
-  --c-text:        #c8c8e0;
-  --c-heading:     #e8e8f2;
-  --c-secondary:   #666680;
-  --c-muted:       #555568;
-  --c-nav:         #a0a0b8;
-  --c-faint:       #3a3a48;
-  --c-code-text:   #9090b0;
-  --c-chevron:     #3a3a52;
-  --c-link-muted:  #444456;
-  --c-link-hover:  #8888aa;
+  --c-border:        oklch(0.21 0.015 264);
+  --c-border-alt:    oklch(0.21 0.015 264);
+  --c-border-strong: oklch(0.245 0.018 264);
 
-  /* Scrollbar */
-  --c-scrollbar:       #2a2a36;
-  --c-scrollbar-hover: #3a3a4e;
+  --c-text:        oklch(0.82 0.020 264);
+  --c-heading:     oklch(0.90 0.012 264);
+  --c-secondary:   oklch(0.52 0.025 264);
+  --c-muted:       oklch(0.45 0.020 264);
+  --c-nav:         oklch(0.68 0.015 264);
+  --c-faint:       oklch(0.32 0.018 264);
+  --c-code-text:   oklch(0.62 0.018 264);
+  --c-chevron:     oklch(0.35 0.018 264);
+  --c-link-muted:  oklch(0.38 0.018 264);
+  --c-link-hover:  oklch(0.58 0.025 264);
 
-  /* Spinner */
-  --c-spinner-track: #1e1e26;
+  --c-scrollbar:       oklch(0.245 0.018 264);
+  --c-scrollbar-hover: oklch(0.32 0.020 264);
+  --c-spinner-track:   oklch(0.21 0.015 264);
 }
 
-/* ─── Reset & base ─────────────────────────────────────────────────────────────
-   Minimal reset. Avoid anything that would bleed into embedded map iframes. */
+/* ─── Tailwind theme mapping ───────────────────────────────────────────────────
+   Map CSS variables to Tailwind color utilities (bg-*, text-*, border-*, etc.)
+   @theme inline defers resolution so dark-mode overrides apply correctly. */
 
-*, *::before, *::after {
-  box-sizing: border-box;
+@theme inline {
+  --color-background:           var(--background);
+  --color-foreground:           var(--foreground);
+  --color-card:                 var(--card);
+  --color-card-foreground:      var(--card-foreground);
+  --color-popover:              var(--popover);
+  --color-popover-foreground:   var(--popover-foreground);
+  --color-primary:              var(--primary);
+  --color-primary-foreground:   var(--primary-foreground);
+  --color-secondary:            var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted:                var(--muted);
+  --color-muted-foreground:     var(--muted-foreground);
+  --color-accent:               var(--accent);
+  --color-accent-foreground:    var(--accent-foreground);
+  --color-destructive:          var(--destructive);
+  --color-border:               var(--border);
+  --color-input:                var(--input);
+  --color-ring:                 var(--ring);
+
+  --radius-sm:  calc(var(--radius) - 4px);
+  --radius-md:  calc(var(--radius) - 2px);
+  --radius-lg:  var(--radius);
+  --radius-xl:  calc(var(--radius) + 4px);
 }
 
-html, body, #root {
-  margin: 0;
-  padding: 0;
-  height: 100%;
-  width: 100%;
-  overflow: hidden;
-}
+/* ─── Base layer ───────────────────────────────────────────────────────────── */
 
-body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--c-text);
-  background: var(--c-bg);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer base {
+  html, body, #root {
+    height: 100%;
+    width: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground overflow-hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code, kbd, pre {
+    font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
+  }
 }
 
 /* ─── Scrollbar ───────────────────────────────────────────────────────────── */
@@ -120,21 +181,4 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--c-scrollbar-hover);
-}
-
-/* ─── Typography helpers ──────────────────────────────────────────────────── */
-
-h1, h2, h3, h4 {
-  margin: 0;
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--c-heading);
-}
-
-p {
-  margin: 0;
-}
-
-code {
-  font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
 }

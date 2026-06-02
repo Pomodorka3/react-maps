@@ -1,22 +1,20 @@
-import styles from './MapCanvas.module.css';
-
 interface MapCanvasProps {
-  /** Height in pixels (default 480) */
   height?: number;
   children: React.ReactNode;
   label?: string;
 }
 
-/**
- * Bordered container that wraps any map instance.
- * Gives every demo a consistent frame regardless of library.
- * Export this into your target project if you need the same chrome.
- */
 export function MapCanvas({ height = 480, children, label }: MapCanvasProps) {
   return (
-    <div className={styles.wrapper}>
-      {label && <div className={styles.label}>{label}</div>}
-      <div className={styles.canvas} style={{ height }}>
+    <div
+      className="rounded-xl overflow-hidden border border-[var(--c-border-alt)] bg-[var(--c-canvas)] relative"
+    >
+      {label && (
+        <div className="absolute top-2.5 left-2.5 z-[999] text-[11px] font-semibold text-[var(--c-code-text)] bg-[var(--c-overlay)] backdrop-blur-sm px-2.5 py-1 rounded-md border border-[var(--c-border-alt)] pointer-events-none">
+          {label}
+        </div>
+      )}
+      <div style={{ height }} className="w-full overflow-hidden relative">
         {children}
       </div>
     </div>

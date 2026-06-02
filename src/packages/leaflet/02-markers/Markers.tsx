@@ -2,21 +2,20 @@ import { MapContainer, TileLayer, Marker, Popup, ZoomControl } from 'react-leafl
 import L from 'leaflet';
 import { DemoPage } from '../../../components/ui/DemoPage';
 import { MapCanvas } from '../../../components/ui/MapCanvas';
+import { Card, CardContent } from '@/components/ui/card';
 import { MOCK_MARKERS, MOCK_CENTER_BERLIN } from '../../../mocks';
 import type { MockMarker } from '../../../mocks';
 import { findPackage } from '../../../registry';
-import styles from './Markers.module.css';
 
 import 'leaflet/dist/leaflet.css';
 
 const pkg = findPackage('leaflet')!;
 
-
 const CATEGORY_COLORS: Record<MockMarker['category'], string> = {
   attraction: '#4264FB',
-  hotel: '#E55E29',
+  hotel:      '#E55E29',
   restaurant: '#1FB462',
-  transport: '#9B59B6',
+  transport:  '#9B59B6',
 };
 
 function categoryIcon(category: MockMarker['category']) {
@@ -88,16 +87,17 @@ export default function MarkersPage() {
         <Markers />
       </MapCanvas>
 
+      {/* Legend */}
       <section>
-        <h3 style={{ color: '#9090b0', fontSize: 13, marginBottom: 8 }}>
+        <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
           Legend
         </h3>
-        <div className={styles.legend}>
+        <div className="flex flex-wrap gap-4">
           {(Object.entries(CATEGORY_COLORS) as [MockMarker['category'], string][]).map(
             ([cat, color]) => (
-              <div key={cat} className={styles.legendItem}>
+              <div key={cat} className="flex items-center gap-2 text-xs text-muted-foreground capitalize">
                 <span
-                  className={styles.dot}
+                  className="size-2.5 rounded-full flex-shrink-0"
                   style={{ background: color }}
                 />
                 {cat}
@@ -107,22 +107,25 @@ export default function MarkersPage() {
         </div>
       </section>
 
+      {/* Marker table */}
       <section>
-        <h3 style={{ color: '#9090b0', fontSize: 13, marginBottom: 8 }}>
+        <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">
           Mock markers ({MOCK_MARKERS.length})
         </h3>
-        <div className={styles.markerGrid}>
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-2.5">
           {MOCK_MARKERS.map((m) => (
-            <div key={m.id} className={styles.markerCard}>
-              <span
-                className={styles.category}
-                style={{ color: CATEGORY_COLORS[m.category] }}
-              >
-                {m.category}
-              </span>
-              <strong className={styles.label}>{m.label}</strong>
-              <span className={styles.rating}>⭐ {m.rating}</span>
-            </div>
+            <Card key={m.id} className="gap-1.5 py-0">
+              <CardContent className="px-4 py-3 flex flex-col gap-1">
+                <span
+                  className="text-[10px] uppercase tracking-wider font-semibold"
+                  style={{ color: CATEGORY_COLORS[m.category] }}
+                >
+                  {m.category}
+                </span>
+                <strong className="text-sm font-medium text-foreground">{m.label}</strong>
+                <span className="text-xs text-muted-foreground">⭐ {m.rating}</span>
+              </CardContent>
+            </Card>
           ))}
         </div>
       </section>
